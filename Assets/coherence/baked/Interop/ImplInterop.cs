@@ -42,6 +42,7 @@ namespace Coherence.Generated
                 case 15: return Scene.FromInterop(data, dataSize, simFrames, simFramesCount);
                 case 16: return AssetId.FromInterop(data, dataSize, simFrames, simFramesCount);
                 case 17: return GenericScale.FromInterop(data, dataSize, simFrames, simFramesCount);
+                case 18: return _48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832.FromInterop(data, dataSize, simFrames, simFramesCount);
             }
 
             throw new ArgumentException($"Unkown component type {type}", nameof(type));
@@ -254,6 +255,17 @@ namespace Coherence.Generated
                     updater.UpdateComponent(entity, componentType, val, 12, component.FieldsMask, component.StoppedMask, frames);
 
                     return;
+                }
+                case 18:
+                {
+                    var orig = (_48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832)component;
+                    var val = new _48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832.Interop();
+
+                    var pinnedtext = orig.text != null ? Encoding.UTF8.GetBytes(orig.text) : null; fixed (void* pinnedPtrtext = pinnedtext) { val.text = new ByteArray { Data = pinnedPtrtext, Length =  pinnedtext?.Length ?? 0 };
+
+                    updater.UpdateComponent(entity, componentType, val, 16, component.FieldsMask, component.StoppedMask, frames);
+
+}                    return;
                 }
             }
 

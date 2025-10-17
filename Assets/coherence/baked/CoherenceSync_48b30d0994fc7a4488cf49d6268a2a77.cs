@@ -75,6 +75,108 @@ namespace Coherence.Generated
             return new WorldPosition();
         }    
     }
+    [UnityEngine.Scripting.Preserve]
+    public class Binding_48b30d0994fc7a4488cf49d6268a2a77_93f9acd5dd8b4784ba480a44212d1042 : RotationBinding
+    {   
+        private global::UnityEngine.Transform CastedUnityComponent;
+
+        protected override void OnBindingCloned()
+        {
+    	    CastedUnityComponent = (global::UnityEngine.Transform)UnityComponent;
+        }
+
+        public override global::System.Type CoherenceComponentType => typeof(WorldOrientation);
+        public override string CoherenceComponentName => "WorldOrientation";
+        public override uint FieldMask => 0b00000000000000000000000000000001;
+
+        public override UnityEngine.Quaternion Value
+        {
+            get { return (UnityEngine.Quaternion)(coherenceSync.coherenceRotation); }
+            set { coherenceSync.coherenceRotation = (UnityEngine.Quaternion)(value); }
+        }
+
+        protected override (UnityEngine.Quaternion value, AbsoluteSimulationFrame simFrame) ReadComponentData(ICoherenceComponentData coherenceComponent, Vector3 floatingOriginDelta)
+        {
+            var value = ((WorldOrientation)coherenceComponent).value;
+
+            var simFrame = ((WorldOrientation)coherenceComponent).valueSimulationFrame;
+            
+            return (value, simFrame);
+        }
+
+        public override ICoherenceComponentData WriteComponentData(ICoherenceComponentData coherenceComponent, AbsoluteSimulationFrame simFrame)
+        {
+            var update = (WorldOrientation)coherenceComponent;
+            if (Interpolator.IsInterpolationNone)
+            {
+                update.value = Value;
+            }
+            else
+            {
+                update.value = GetInterpolatedAt(simFrame / InterpolationSettings.SimulationFramesPerSecond);
+            }
+
+            update.valueSimulationFrame = simFrame;
+            
+            return update;
+        }
+
+        public override ICoherenceComponentData CreateComponentData()
+        {
+            return new WorldOrientation();
+        }    
+    }
+    [UnityEngine.Scripting.Preserve]
+    public class Binding_48b30d0994fc7a4488cf49d6268a2a77_42b4d7cb3caf4d189063c4bd097fa4f5 : StringBinding
+    {   
+        private global::TMPro.TextMeshPro CastedUnityComponent;
+
+        protected override void OnBindingCloned()
+        {
+    	    CastedUnityComponent = (global::TMPro.TextMeshPro)UnityComponent;
+        }
+
+        public override global::System.Type CoherenceComponentType => typeof(_48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832);
+        public override string CoherenceComponentName => "_48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832";
+        public override uint FieldMask => 0b00000000000000000000000000000001;
+
+        public override System.String Value
+        {
+            get { return (System.String)(CastedUnityComponent.text); }
+            set { CastedUnityComponent.text = (System.String)(value); }
+        }
+
+        protected override (System.String value, AbsoluteSimulationFrame simFrame) ReadComponentData(ICoherenceComponentData coherenceComponent, Vector3 floatingOriginDelta)
+        {
+            var value = ((_48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832)coherenceComponent).text;
+
+            var simFrame = ((_48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832)coherenceComponent).textSimulationFrame;
+            
+            return (value, simFrame);
+        }
+
+        public override ICoherenceComponentData WriteComponentData(ICoherenceComponentData coherenceComponent, AbsoluteSimulationFrame simFrame)
+        {
+            var update = (_48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832)coherenceComponent;
+            if (Interpolator.IsInterpolationNone)
+            {
+                update.text = Value;
+            }
+            else
+            {
+                update.text = GetInterpolatedAt(simFrame / InterpolationSettings.SimulationFramesPerSecond);
+            }
+
+            update.textSimulationFrame = simFrame;
+            
+            return update;
+        }
+
+        public override ICoherenceComponentData CreateComponentData()
+        {
+            return new _48b30d0994fc7a4488cf49d6268a2a77_4893063555824404832();
+        }    
+    }
 
     [UnityEngine.Scripting.Preserve]
     public class CoherenceSync_48b30d0994fc7a4488cf49d6268a2a77 : CoherenceSyncBaked
@@ -90,6 +192,8 @@ namespace Coherence.Generated
         private readonly Dictionary<string, Binding> bakedValueBindings = new Dictionary<string, Binding>()
         {
 			["cd063c70b78a4995bc9e179c24b2137c"] = new Binding_48b30d0994fc7a4488cf49d6268a2a77_cd063c70b78a4995bc9e179c24b2137c(),
+			["93f9acd5dd8b4784ba480a44212d1042"] = new Binding_48b30d0994fc7a4488cf49d6268a2a77_93f9acd5dd8b4784ba480a44212d1042(),
+			["42b4d7cb3caf4d189063c4bd097fa4f5"] = new Binding_48b30d0994fc7a4488cf49d6268a2a77_42b4d7cb3caf4d189063c4bd097fa4f5(),
         };
         
         private Dictionary<string, Action<CommandBinding, CommandsHandler>> bakedCommandBindings = new Dictionary<string, Action<CommandBinding, CommandsHandler>>();
